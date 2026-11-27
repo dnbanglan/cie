@@ -86,10 +86,13 @@
 
         #feature-img {
             position: absolute;
-            width: 100%;
-            height: 100%;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
             object-fit: cover;
             transform-origin: center center;
+            will-change: transform;
         }
 
         .img-placeholder {
@@ -118,9 +121,9 @@
             font-weight: bold;
             z-index: 10;
             border-bottom: 4px solid rgba(255, 255, 255, 0.5);
-            background: rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(2px);
+            background: rgba(0, 0, 0, 0.35);
             padding-bottom: 4px;
+            line-height: 1;
         }
 
         /* 3. Branding Label */
@@ -144,6 +147,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.5);
             text-transform: uppercase;
             white-space: nowrap;
+            line-height: 1.1;
         }
 
         /* 4. White Divider Line */
@@ -167,20 +171,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 60px;
+            padding: 0 250px;
             box-sizing: border-box;
             z-index: 5;
         }
 
         .headline-text {
             color: #ffffff;
-            font-size: 80px;
+            font-size: 90px;
             font-weight: bold;
             text-align: center;
-            line-height: 1.35;
+            line-height: 1.25;
             width: 100%;
             word-wrap: break-word;
-            transition: all 0.2s ease;
         }
 
         /* 7. Footer Bar */
@@ -209,6 +212,7 @@
             font-size: 28px;
             font-weight: 500;
             white-space: nowrap;
+            line-height: 1.2;
         }
 
         .footer-right {
@@ -223,12 +227,14 @@
             align-items: center;
             gap: 12px;
             white-space: nowrap;
+            line-height: 1.2;
         }
 
         .fb-icon {
             width: 32px;
             height: 32px;
             fill: #ffffff;
+            flex-shrink: 0;
         }
 
         /* Controls Panel */
@@ -253,30 +259,93 @@
             color: #58a6ff;
             border-bottom: 1px solid #30363d;
             padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         label {
             display: block;
-            font-size: 14px;
-            margin-bottom: 6px;
+            font-size: 13.5px;
+            margin-bottom: 5px;
             color: #c9d1d9;
         }
 
-        input[type="text"], textarea, input[type="date"] {
+        input[type="text"], input[type="password"], input[type="url"], textarea, input[type="date"], select {
             width: 100%;
-            padding: 10px;
+            padding: 9px 10px;
             background-color: #0d1117;
             border: 1px solid #30363d;
             border-radius: 6px;
             color: #ffffff;
-            font-size: 14px;
+            font-size: 13.5px;
             margin-bottom: 10px;
             font-family: inherit;
         }
 
+        select {
+            cursor: pointer;
+        }
+
         textarea {
             resize: vertical;
-            height: 70px;
+            height: 68px;
+        }
+
+        .api-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+            margin-bottom: 8px;
+        }
+
+        .api-row select, .api-row input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .btn-refresh {
+            background-color: #21262d;
+            color: #58a6ff;
+            border: 1px solid #30363d;
+            padding: 0 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-refresh:hover {
+            background-color: #30363d;
+            border-color: #58a6ff;
+        }
+
+        .btn-refresh:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .api-status {
+            font-size: 12px;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+
+        .api-status.success {
+            color: #3fb950;
+        }
+
+        .api-status.warning {
+            color: #d29922;
+        }
+
+        .api-status.error {
+            color: #f85149;
         }
 
         .slider-row {
@@ -304,7 +373,6 @@
             color: #8b949e;
         }
 
-        /* Reset Button Style */
         .btn-reset {
             background-color: #21262d;
             color: #f85149;
@@ -322,6 +390,139 @@
             border-color: #f85149;
         }
 
+        .date-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .date-row input[type="date"] {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .today-date-btn {
+            padding: 0 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #1f5eff;
+            color: #fff;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: filter 0.2s;
+        }
+
+        .today-date-btn:hover {
+            filter: brightness(.92);
+        }
+
+        /* Toggle Switch Styling */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 13.5px;
+            color: #e6edf3;
+        }
+
+        .toggle-row.sub-toggle {
+            background-color: #121720;
+            border-color: #262c36;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 42px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-switch {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #30363d;
+            transition: .25s;
+            border-radius: 22px;
+        }
+
+        .slider-switch:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .25s;
+            border-radius: 50%;
+        }
+
+        .switch input:checked + .slider-switch {
+            background-color: #238636;
+        }
+
+        .switch input:checked + .slider-switch:before {
+            transform: translateX(20px);
+        }
+
+        .fb-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-save-fb {
+            background-color: #21262d;
+            color: #3fb950;
+            border: 1px solid #30363d;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-save-fb:hover {
+            background-color: #30363d;
+            border-color: #3fb950;
+        }
+
+        .comment-settings-box {
+            padding: 10px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-top: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .comment-settings-box.disabled-box {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
         .checkbox-row {
             display: flex;
             align-items: center;
@@ -330,22 +531,55 @@
             font-size: 14px;
         }
 
+        .action-buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
         .btn-download {
             background-color: #238636;
             color: #ffffff;
             border: none;
             padding: 14px;
             border-radius: 6px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             transition: background-color 0.2s;
-            margin-top: 10px;
             width: 100%;
         }
 
         .btn-download:hover {
             background-color: #2ea043;
+        }
+
+        .btn-download:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-fb-post {
+            background-color: #1877f2;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-fb-post:hover {
+            background-color: #166fe5;
+        }
+
+        .btn-fb-post:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
         .file-upload-btn {
@@ -381,26 +615,16 @@
                 max-width: 100%;
             }
 
+            .fb-grid-2, .action-buttons-row {
+                grid-template-columns: 1fr;
+            }
+
             .slider-row label {
                 width: 100px;
             }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<style>
-.today-date-btn {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 6px;
-  background: #1f5eff;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-.today-date-btn:hover { filter: brightness(.94); }
-</style>
 </head>
 <body>
 
@@ -426,7 +650,7 @@
                     <div class="divider-line"></div>
 
                     <!-- Headline Container -->
-                    <div class="headline-container">
+                    <div class="headline-container" id="headline-container">
                         <div class="headline-text" id="card-headline"> </div>
                     </div>
 
@@ -442,16 +666,33 @@
                     </div>
                 </div>
             </div>
-            <p style="margin-top: 8px; font-size: 12px; color: #8b949e; text-align: center;">লাইভ প্রিভিউ</p>
+            <p style="margin-top: 8px; font-size: 12px; color: #8b949e; text-align: center;">লাইভ প্রিভিউ (১৯২০×১৯২০ পিক্সেল)</p>
         </div>
 
         <!-- Controls Panel -->
         <div class="controls-panel">
+            <!-- 0. Website Post Fetcher -->
+            <div class="control-group">
+                <h3>
+                    <span>০. ওয়েবসাইট থেকে সংবাদ নির্বাচন (DN Bangla)</span>
+                </h3>
+                <label for="post-selector">সর্বশেষ প্রকাশিত সংবাদ:</label>
+                <div class="api-row">
+                    <select id="post-selector">
+                        <option value="">সংবাদ লোড হচ্ছে...</option>
+                    </select>
+                    <button type="button" id="refresh-posts-btn" class="btn-refresh" title="তালিকা পুনরায় লোড করুন">
+                        ↻ রিফ্রেশ
+                    </button>
+                </div>
+                <div id="api-status" class="api-status">dnbangla.com.bd থেকে সর্বশেষ পোস্ট খোঁজা হচ্ছে...</div>
+            </div>
+
             <!-- 1. Feature Image Control -->
             <div class="control-group">
                 <h3>১. ফিচার ছবি কন্ট্রোল</h3>
                 <label class="file-upload-btn">
-                    ছবি আপলোড করুন
+                    কম্পিউটার থেকে ছবি আপলোড করুন
                     <input type="file" id="img-input" accept="image/*">
                 </label>
                 
@@ -459,34 +700,36 @@
                     <label for="img-zoom">জুম (Zoom):</label>
                     <input type="range" id="img-zoom" min="1" max="3" step="0.05" value="1">
                     <span class="value-disp" id="zoom-val">1x</span>
-                    <button class="btn-reset" id="reset-zoom">রিসেট</button>
+                    <button type="button" class="btn-reset" id="reset-zoom">রিসেট</button>
                 </div>
                 <div class="slider-row">
                     <label for="img-pan-x">ডানে-বামে:</label>
                     <input type="range" id="img-pan-x" min="-500" max="500" step="5" value="0">
                     <span class="value-disp" id="pan-x-val">0px</span>
-                    <button class="btn-reset" id="reset-pan-x">রিসেট</button>
+                    <button type="button" class="btn-reset" id="reset-pan-x">রিসেট</button>
                 </div>
                 <div class="slider-row">
                     <label for="img-pan-y">উপরে-নিচে:</label>
                     <input type="range" id="img-pan-y" min="-500" max="500" step="5" value="0">
                     <span class="value-disp" id="pan-y-val">0px</span>
-                    <button class="btn-reset" id="reset-pan-y">রিসেট</button>
+                    <button type="button" class="btn-reset" id="reset-pan-y">রিসেট</button>
                 </div>
             </div>
 
             <!-- 2. Date Control -->
             <div class="control-group">
                 <h3>২. তারিখ নির্ধারণ</h3>
-                <input type="date" id="date-picker">
-<button type="button" id="today-date-btn" class="today-date-btn">আজকের তারিখে ফিরুন</button>
+                <div class="date-row">
+                    <input type="date" id="date-picker">
+                    <button type="button" id="today-date-btn" class="today-date-btn">আজকের চলতি তারিখ</button>
+                </div>
             </div>
 
             <!-- 3. Headline Control -->
             <div class="control-group">
                 <h3>৩. সংবাদ শিরোনাম (Headline)</h3>
                 <label for="headline-input">শিরোনাম / মূল হেডিং</label>
-                <textarea id="headline-input" rows="3" placeholder="সংবাদের শিরোনাম লিখুন...">ইনসাইট এডিশন এর সংবাদ শিরোনাম লিখুন</textarea>
+                <textarea id="headline-input" rows="3" placeholder="সংবাদের শিরোনাম লিখুন..."></textarea>
 
                 <div class="slider-row">
                     <label for="font-size">হেডলাইন ফন্ট সাইজ:</label>
@@ -495,7 +738,7 @@
                 </div>
 
                 <div class="slider-row">
-                    <label for="side-margin">অটো মার্জিন:</label>
+                    <label for="side-margin">সাইড মার্জিন:</label>
                     <input type="range" id="side-margin" min="40" max="450" value="250">
                     <span class="value-disp" id="side-margin-val">250px</span>
                 </div>
@@ -510,8 +753,66 @@
                 </label>
             </div>
 
-            <!-- Download Button -->
-            <button class="btn-download" id="download-btn">ফটোকার্ড ডাউনলোড করুন (JPG)</button>
+            <!-- 5. Facebook Page Auto-Post & 1st Comment Control -->
+            <div class="control-group">
+                <h3>
+                    <span>৫. ফেসবুক পেজ অটো পোস্ট ও ১ম কমেন্ট সেটিংস</span>
+                </h3>
+                
+                <div class="fb-grid-2">
+                    <div>
+                        <label for="fb-page-id">ফেসবুক পেজ আইডি (Page ID):</label>
+                        <input type="text" id="fb-page-id" placeholder="102938475612345">
+                    </div>
+                    <div>
+                        <label for="fb-page-token">পেজ অ্যাক্সেস টোকেন (Access Token):</label>
+                        <input type="password" id="fb-page-token" placeholder="EAABsbCS1iHgBO...">
+                    </div>
+                </div>
+                <button type="button" id="save-fb-config-btn" class="btn-save-fb">💾 পেজ আইডি ও টোকেন সংরক্ষণ করুন</button>
+
+                <!-- Master 1st Comment ON/OFF Switch -->
+                <div class="toggle-row">
+                    <span><strong>১ম কমেন্ট অটো পোস্ট (অন / অফ):</strong></span>
+                    <label class="switch">
+                        <input type="checkbox" id="fb-first-comment-toggle" checked>
+                        <span class="slider-switch"></span>
+                    </label>
+                </div>
+
+                <!-- Sub-controls for 1st Comment Content -->
+                <div id="comment-settings-box" class="comment-settings-box">
+                    <div class="toggle-row sub-toggle">
+                        <span>কমেন্টে বিস্তারিত সংবাদ টেক্সট যাবে:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="fb-comment-details-toggle" checked>
+                            <span class="slider-switch"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row sub-toggle">
+                        <span>কমেন্টে সংবাদের লিংক (URL) যাবে:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="fb-comment-link-toggle" checked>
+                            <span class="slider-switch"></span>
+                        </label>
+                    </div>
+
+                    <label for="fb-comment-details">বিস্তারিত সংবাদ / কমেন্ট টেক্সট:</label>
+                    <textarea id="fb-comment-details" rows="2" placeholder="বিস্তারিত সংবাদ লিখুন..."></textarea>
+
+                    <label for="fb-comment-link">সংবাদের মূল লিংক (URL):</label>
+                    <input type="url" id="fb-comment-link" placeholder="https://dnbangla.com.bd/...">
+                </div>
+
+                <div id="fb-post-status" class="api-status"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons-row">
+                <button type="button" class="btn-download" id="download-btn">ফটোকার্ড ডাউনলোড (JPG)</button>
+                <button type="button" class="btn-fb-post" id="fb-post-btn">ফেসবুক পেজে অটো পোস্ট 🚀</button>
+            </div>
         </div>
     </div>
 
@@ -530,6 +831,10 @@
         updateScale();
 
         // DOM Elements
+        const postSelector = document.getElementById('post-selector');
+        const refreshPostsBtn = document.getElementById('refresh-posts-btn');
+        const apiStatus = document.getElementById('api-status');
+
         const imgInput = document.getElementById('img-input');
         const featureImg = document.getElementById('feature-img');
         const placeholderText = document.getElementById('placeholder-text');
@@ -547,9 +852,11 @@
         const resetPanYBtn = document.getElementById('reset-pan-y');
 
         const datePicker = document.getElementById('date-picker');
+        const todayDateBtn = document.getElementById('today-date-btn');
         const cardDate = document.getElementById('card-date');
 
         const headlineInput = document.getElementById('headline-input');
+        const headlineContainer = document.getElementById('headline-container');
         const cardHeadline = document.getElementById('card-headline');
         const fontSizeInput = document.getElementById('font-size');
         const fontSizeVal = document.getElementById('font-size-val');
@@ -559,14 +866,102 @@
         const toggleComment = document.getElementById('toggle-comment');
         const cardFooterLeft = document.getElementById('card-footer-left');
         const downloadBtn = document.getElementById('download-btn');
+        const fbPostBtn = document.getElementById('fb-post-btn');
 
-        // Digit Converter
-        function toBanglaNum(str) {
-            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return str.replace(/[0-9]/g, digit => banglaDigits[digit]);
+        // Facebook Page & Comment Controls
+        const fbPageIdInput = document.getElementById('fb-page-id');
+        const fbPageTokenInput = document.getElementById('fb-page-token');
+        const saveFbConfigBtn = document.getElementById('save-fb-config-btn');
+        const fbFirstCommentToggle = document.getElementById('fb-first-comment-toggle');
+        const fbCommentDetailsToggle = document.getElementById('fb-comment-details-toggle');
+        const fbCommentLinkToggle = document.getElementById('fb-comment-link-toggle');
+        const fbCommentDetailsInput = document.getElementById('fb-comment-details');
+        const fbCommentLinkInput = document.getElementById('fb-comment-link');
+        const commentSettingsBox = document.getElementById('comment-settings-box');
+        const fbPostStatus = document.getElementById('fb-post-status');
+
+        // Load Saved Facebook Credentials & Switch States
+        function loadFbConfig() {
+            const savedPageId = localStorage.getItem('insight_fb_page_id') || '';
+            const savedToken = localStorage.getItem('insight_fb_page_token') || '';
+            const savedMasterComment = localStorage.getItem('insight_fb_comment_master');
+            const savedDetailsOn = localStorage.getItem('insight_fb_comment_details_on');
+            const savedLinkOn = localStorage.getItem('insight_fb_comment_link_on');
+
+            fbPageIdInput.value = savedPageId;
+            fbPageTokenInput.value = savedToken;
+
+            if (savedMasterComment !== null) {
+                fbFirstCommentToggle.checked = savedMasterComment === 'true';
+            }
+            if (savedDetailsOn !== null) {
+                fbCommentDetailsToggle.checked = savedDetailsOn === 'true';
+            }
+            if (savedLinkOn !== null) {
+                fbCommentLinkToggle.checked = savedLinkOn === 'true';
+            }
+            updateCommentBoxState();
         }
 
-        // Format Date to Bangla
+        function updateCommentBoxState() {
+            const isCommentActive = fbFirstCommentToggle.checked;
+            commentSettingsBox.classList.toggle('disabled-box', !isCommentActive);
+            fbCommentDetailsInput.disabled = !isCommentActive || !fbCommentDetailsToggle.checked;
+            fbCommentLinkInput.disabled = !isCommentActive || !fbCommentLinkToggle.checked;
+        }
+
+        saveFbConfigBtn.addEventListener('click', () => {
+            const pageId = fbPageIdInput.value.trim();
+            const token = fbPageTokenInput.value.trim();
+            localStorage.setItem('insight_fb_page_id', pageId);
+            localStorage.setItem('insight_fb_page_token', token);
+            fbPostStatus.className = 'api-status success';
+            fbPostStatus.textContent = '✓ ফেসবুক পেজ আইডি ও অ্যাক্সেস টোকেন সংরক্ষিত হয়েছে।';
+        });
+
+        fbFirstCommentToggle.addEventListener('change', () => {
+            localStorage.setItem('insight_fb_comment_master', fbFirstCommentToggle.checked);
+            updateCommentBoxState();
+        });
+
+        fbCommentDetailsToggle.addEventListener('change', () => {
+            localStorage.setItem('insight_fb_comment_details_on', fbCommentDetailsToggle.checked);
+            updateCommentBoxState();
+        });
+
+        fbCommentLinkToggle.addEventListener('change', () => {
+            localStorage.setItem('insight_fb_comment_link_on', fbCommentLinkToggle.checked);
+            updateCommentBoxState();
+        });
+
+        loadFbConfig();
+
+        // Store fetched or fallback posts
+        let fetchedPosts = [];
+
+        // Fallback Data
+        const FALLBACK_POSTS = [
+            {
+                id: 'fb-1',
+                title: 'ডিজিটাল সংবাদমাধ্যমে নতুন দিগন্ত: পাঠকের আস্থাই আমাদের মূল শক্তি',
+                excerpt: 'আধুনিক সাংবাদিকতায় সঠিক ও বস্তুনিষ্ঠ সংবাদ দ্রুত পাঠকের কাছে পৌঁছে দিতে কাজ করছে ডিএন বাংলা।',
+                date: new Date().toISOString(),
+                image: '',
+                link: 'https://dnbangla.com.bd'
+            }
+        ];
+
+        function decodeHTMLEntities(text) {
+            const textarea = document.createElement('textarea');
+            textarea.innerHTML = text;
+            return textarea.value.replace(/<[^>]*>?/gm, '').trim();
+        }
+
+        function toBanglaNum(str) {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(str).replace(/[0-9]/g, digit => banglaDigits[digit]);
+        }
+
         function formatBanglaDate(date) {
             const months = [
                 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
@@ -579,20 +974,25 @@
             return `${day} ${month} ${year}`;
         }
 
-        // Set Current System Date Automatically
-        function setAutoDate() {
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, '0');
-            const day = String(today.getDate()).padStart(2, '0');
-            
+        function applyDateObject(dateObj) {
+            if (isNaN(dateObj.getTime())) return;
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
             datePicker.value = `${year}-${month}-${day}`;
-            cardDate.textContent = formatBanglaDate(today);
+            cardDate.textContent = formatBanglaDate(dateObj);
+        }
+
+        function setAutoDate() {
+            applyDateObject(new Date());
         }
 
         setAutoDate();
 
-        // Date Change Event
+        todayDateBtn.addEventListener('click', () => {
+            setAutoDate();
+        });
+
         datePicker.addEventListener('change', (e) => {
             if (e.target.value) {
                 const parts = e.target.value.split('-');
@@ -601,7 +1001,169 @@
             }
         });
 
-        // Image Handling
+        function blobToDataURL(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function loadFeatureImageFromUrl(imageUrl) {
+            if (!imageUrl) {
+                featureImg.style.display = 'none';
+                featureImg.src = '';
+                placeholderText.textContent = 'এই পোস্টে কোনো ফিচার ছবি নেই (আপলোড করুন)';
+                placeholderText.style.display = 'flex';
+                return;
+            }
+
+            placeholderText.textContent = 'ছবি লোড হচ্ছে...';
+            placeholderText.style.display = 'flex';
+            featureImg.style.display = 'none';
+
+            const cleanUrl = imageUrl.replace(/^https?:\/\//, '');
+            const candidateUrls = [
+                imageUrl,
+                `https://images.weserv.nl/?url=${encodeURIComponent(cleanUrl)}&output=jpg&q=95`
+            ];
+
+            for (const url of candidateUrls) {
+                try {
+                    const res = await fetch(url, { mode: 'cors' });
+                    if (!res.ok) continue;
+                    const blob = await res.blob();
+                    const dataUrl = await blobToDataURL(blob);
+                    featureImg.src = dataUrl;
+                    featureImg.style.display = 'block';
+                    placeholderText.style.display = 'none';
+                    resetImageControls();
+                    return;
+                } catch (err) {}
+            }
+
+            featureImg.src = imageUrl;
+            featureImg.style.display = 'block';
+            placeholderText.style.display = 'none';
+            resetImageControls();
+        }
+
+        function selectPostData(post) {
+            if (!post) return;
+            headlineInput.value = post.title;
+            formatHeadline();
+
+            if (post.date) {
+                const postDate = new Date(post.date);
+                applyDateObject(postDate);
+            }
+
+            // অটো-ফিল ১ম কমেন্টের বিস্তারিত ও লিংক ইনপুট বক্সে
+            fbCommentDetailsInput.value = post.excerpt || post.title;
+            fbCommentLinkInput.value = post.link || 'https://dnbangla.com.bd';
+
+            loadFeatureImageFromUrl(post.image);
+        }
+
+        async function fetchLatestPosts() {
+            const apiUrl = 'https://dnbangla.com.bd/wp-json/wp/v2/posts?per_page=50&_embed';
+            
+            refreshPostsBtn.disabled = true;
+            refreshPostsBtn.textContent = 'লোড হচ্ছে...';
+            postSelector.innerHTML = '<option value="">সর্বশেষ পোস্ট লোড হচ্ছে...</option>';
+            apiStatus.className = 'api-status';
+            apiStatus.textContent = 'dnbangla.com.bd থেকে সর্বশেষ পোস্ট আনা হচ্ছে...';
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                const response = await fetch(apiUrl, { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+
+                const data = await response.json();
+                if (!Array.isArray(data) || data.length === 0) throw new Error('No posts found');
+
+                fetchedPosts = data.map(post => {
+                    let featuredImage = '';
+                    if (post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0]) {
+                        const media = post._embedded['wp:featuredmedia'][0];
+                        featuredImage = (media.media_details && media.media_details.sizes && media.media_details.sizes.full && media.media_details.sizes.full.source_url) || media.source_url || '';
+                    } else if (post.jetpack_featured_media_url) {
+                        featuredImage = post.jetpack_featured_media_url;
+                    }
+
+                    const cleanTitle = decodeHTMLEntities(post.title?.rendered || 'শিরোনামহীন সংবাদ');
+                    const cleanExcerpt = decodeHTMLEntities(post.excerpt?.rendered || '');
+
+                    return {
+                        id: String(post.id),
+                        title: cleanTitle,
+                        excerpt: cleanExcerpt || cleanTitle,
+                        date: post.date || new Date().toISOString(),
+                        image: featuredImage,
+                        link: post.link || 'https://dnbangla.com.bd'
+                    };
+                });
+
+                populatePostDropdown(fetchedPosts, false);
+                
+                // প্রিভিউতে সব সময় ওয়েবসাইটের সর্বশেষ পোস্ট সেট করা
+                if (fetchedPosts.length > 0) {
+                    postSelector.value = fetchedPosts[0].id;
+                    selectPostData(fetchedPosts[0]);
+                }
+
+                apiStatus.className = 'api-status success';
+                apiStatus.textContent = `✓ সফলভাবে ${toBanglaNum(fetchedPosts.length)}টি সর্বশেষ পোস্ট লোড হয়েছে।`;
+            } catch (error) {
+                console.warn('WordPress API fetch failed:', error);
+                fetchedPosts = FALLBACK_POSTS;
+                populatePostDropdown(fetchedPosts, true);
+
+                if (fetchedPosts.length > 0) {
+                    postSelector.value = fetchedPosts[0].id;
+                    selectPostData(fetchedPosts[0]);
+                }
+
+                apiStatus.className = 'api-status warning';
+                apiStatus.textContent = '⚠ লাইভ API সংযোগ পাওয়া যায়নি; ফলব্যাক ডেমো তালিকা লোড করা হয়েছে।';
+            } finally {
+                refreshPostsBtn.disabled = false;
+                refreshPostsBtn.textContent = '↻ রিফ্রেশ';
+            }
+        }
+
+        function populatePostDropdown(posts, isFallback) {
+            postSelector.innerHTML = '';
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = isFallback ? '-- নমুনা পোস্ট নির্বাচন করুন --' : `-- একটি সংবাদ নির্বাচন করুন (${toBanglaNum(posts.length)}টি পোস্ট) --`;
+            postSelector.appendChild(defaultOpt);
+
+            posts.forEach((post, index) => {
+                const option = document.createElement('option');
+                option.value = post.id;
+                const postDate = new Date(post.date);
+                const dateLabel = isNaN(postDate.getTime()) ? '' : ` [${formatBanglaDate(postDate)}]`;
+                option.textContent = `${toBanglaNum(index + 1)}. ${post.title}${dateLabel}`;
+                postSelector.appendChild(option);
+            });
+        }
+
+        postSelector.addEventListener('change', (e) => {
+            const selectedId = e.target.value;
+            if (!selectedId) return;
+            const selectedPost = fetchedPosts.find(p => String(p.id) === String(selectedId));
+            if (selectedPost) selectPostData(selectedPost);
+        });
+
+        refreshPostsBtn.addEventListener('click', fetchLatestPosts);
+        fetchLatestPosts();
+
         imgInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {
@@ -637,23 +1199,10 @@
         imgPanX.addEventListener('input', updateImageTransform);
         imgPanY.addEventListener('input', updateImageTransform);
 
-        // Individual Reset Button Event Listeners
-        resetZoomBtn.addEventListener('click', () => {
-            imgZoom.value = 1;
-            updateImageTransform();
-        });
+        resetZoomBtn.addEventListener('click', () => { imgZoom.value = 1; updateImageTransform(); });
+        resetPanXBtn.addEventListener('click', () => { imgPanX.value = 0; updateImageTransform(); });
+        resetPanYBtn.addEventListener('click', () => { imgPanY.value = 0; updateImageTransform(); });
 
-        resetPanXBtn.addEventListener('click', () => {
-            imgPanX.value = 0;
-            updateImageTransform();
-        });
-
-        resetPanYBtn.addEventListener('click', () => {
-            imgPanY.value = 0;
-            updateImageTransform();
-        });
-
-        // Automatically balance the headline into 1, 2 or 3 lines.
         function splitHeadlineIntoLines(text, maxWidth, fontSize) {
             const words = text.trim().split(/\s+/).filter(Boolean);
             if (!words.length) return [];
@@ -710,9 +1259,8 @@
             cardHeadline.style.fontSize = `${fontSize}px`;
             cardHeadline.style.lineHeight = '1.25';
 
-            const container = document.querySelector('.headline-container');
-            container.style.paddingLeft = `${margin}px`;
-            container.style.paddingRight = `${margin}px`;
+            headlineContainer.style.paddingLeft = `${margin}px`;
+            headlineContainer.style.paddingRight = `${margin}px`;
 
             cardHeadline.replaceChildren();
             if (!text) return;
@@ -730,64 +1278,208 @@
         sideMarginInput.addEventListener('input', formatHeadline);
         formatHeadline();
 
-        // Footer Comment Display Toggle
         toggleComment.addEventListener('change', (e) => {
             cardFooterLeft.style.display = e.target.checked ? 'block' : 'none';
         });
 
-        // Download JPG
-        downloadBtn.addEventListener('click', () => {
-            downloadBtn.textContent = "প্রসেসিং হচ্ছে...";
-            downloadBtn.disabled = true;
+        function renderCoverImageDataURL(imgEl, zoom, panX, panY) {
+            const targetW = 1920;
+            const targetH = 1080;
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
 
-            const originalTransform = photocard.style.transform;
-            photocard.style.transform = 'none';
+            ctx.fillStyle = '#1a2236';
+            ctx.fillRect(0, 0, targetW, targetH);
 
-            html2canvas(photocard, {
+            const natW = imgEl.naturalWidth || targetW;
+            const natH = imgEl.naturalHeight || targetH;
+            const coverScale = Math.max(targetW / natW, targetH / natH);
+            const baseW = natW * coverScale;
+            const baseH = natH * coverScale;
+            const offsetX = (targetW - baseW) / 2;
+            const offsetY = (targetH - baseH) / 2;
+
+            ctx.save();
+            ctx.translate(targetW / 2, targetH / 2);
+            ctx.scale(zoom, zoom);
+            ctx.translate(panX, panY);
+            ctx.translate(-targetW / 2, -targetH / 2);
+            ctx.drawImage(imgEl, offsetX, offsetY, baseW, baseH);
+            ctx.restore();
+
+            return canvas.toDataURL('image/png');
+        }
+
+        async function generateCardCanvas() {
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+
+            let bakedFeatureDataUrl = null;
+            if (featureImg.style.display !== 'none' && featureImg.src) {
+                try {
+                    bakedFeatureDataUrl = renderCoverImageDataURL(
+                        featureImg,
+                        parseFloat(imgZoom.value) || 1,
+                        parseFloat(imgPanX.value) || 0,
+                        parseFloat(imgPanY.value) || 0
+                    );
+                } catch (e) {
+                    bakedFeatureDataUrl = null;
+                }
+            }
+
+            return await html2canvas(photocard, {
                 width: 1920,
                 height: 1920,
                 scale: 1,
+                windowWidth: 1920,
+                windowHeight: 1920,
+                scrollX: 0,
+                scrollY: 0,
                 useCORS: true,
-                allowTaint: true,
-                backgroundColor: '#0B1224'
-            }).then(canvas => {
-                photocard.style.transform = originalTransform;
+                allowTaint: false,
+                backgroundColor: '#0B1224',
+                onclone: (clonedDoc) => {
+                    const clonedCard = clonedDoc.getElementById('photocard');
+                    if (clonedCard) {
+                        clonedCard.style.transform = 'none';
+                        clonedCard.style.position = 'relative';
+                        clonedCard.style.left = '0';
+                        clonedCard.style.top = '0';
+                        clonedCard.style.width = '1920px';
+                        clonedCard.style.height = '1920px';
+                    }
+
+                    const clonedImg = clonedDoc.getElementById('feature-img');
+                    if (clonedImg && bakedFeatureDataUrl) {
+                        clonedImg.src = bakedFeatureDataUrl;
+                        clonedImg.style.transform = 'none';
+                        clonedImg.style.objectFit = 'fill';
+                        clonedImg.style.width = '1920px';
+                        clonedImg.style.height = '1080px';
+                    }
+                }
+            });
+        }
+
+        // Download JPG
+        downloadBtn.addEventListener('click', async () => {
+            downloadBtn.textContent = "প্রসেসিং হচ্ছে...";
+            downloadBtn.disabled = true;
+
+            try {
+                const canvas = await generateCardCanvas();
                 const link = document.createElement('a');
                 link.download = `Insight_Edition_${Date.now()}.jpg`;
-                link.href = canvas.toDataURL('image/jpeg', 0.95);
+                link.href = canvas.toDataURL('image/jpeg', 0.96);
                 link.click();
-
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (JPG)";
-                downloadBtn.disabled = false;
-            }).catch(err => {
+            } catch (err) {
                 console.error(err);
                 alert('ছবি তৈরি করতে সমস্যা হয়েছে!');
-                photocard.style.transform = originalTransform;
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (JPG)";
+            } finally {
+                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড (JPG)";
                 downloadBtn.disabled = false;
-            });
+            }
+        });
+
+        // Build 1st Comment Payload based on ON/OFF Switches
+        function buildFirstCommentMessage() {
+            if (!fbFirstCommentToggle.checked) return '';
+
+            const parts = [];
+            const includeDetails = fbCommentDetailsToggle.checked;
+            const includeLink = fbCommentLinkToggle.checked;
+
+            const detailsText = fbCommentDetailsInput.value.trim();
+            const linkText = fbCommentLinkInput.value.trim();
+
+            if (includeDetails && detailsText) {
+                parts.push(detailsText);
+            }
+            if (includeLink && linkText) {
+                parts.push(`বিস্তারিত পড়ুন: ${linkText}`);
+            }
+
+            return parts.join('\n\n').trim();
+        }
+
+        // Facebook Page Auto-Post & Functional 1st Comment
+        fbPostBtn.addEventListener('click', async () => {
+            const PAGE_ID = fbPageIdInput.value.trim();
+            const PAGE_ACCESS_TOKEN = fbPageTokenInput.value.trim();
+            const headline = headlineInput.value.trim();
+
+            if (!PAGE_ID || !PAGE_ACCESS_TOKEN) {
+                fbPostStatus.className = 'api-status error';
+                fbPostStatus.textContent = '⚠ অনুগ্রহ করে উপরে ফেসবুক Page ID এবং Page Access Token দিয়ে সংরক্ষণ করুন।';
+                alert('ফেসবুক পেজে পোস্ট করার জন্য Page ID এবং Page Access Token প্রদান করুন।');
+                return;
+            }
+
+            fbPostBtn.textContent = "ফেসবুকে পোস্ট হচ্ছে...";
+            fbPostBtn.disabled = true;
+            fbPostStatus.className = 'api-status';
+            fbPostStatus.textContent = 'ফটোকার্ড তৈরি ও ফেসবুক পেজে আপলোড হচ্ছে...';
+
+            try {
+                // ১. ফটোকার্ড ক্যানভাসকে JPEG Blob-এ রূপান্তর
+                const canvas = await generateCardCanvas();
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+
+                // ২. Facebook Graph API-তে ফটোকার্ড পোস্ট করা
+                const formData = new FormData();
+                formData.append('source', blob, 'insight_photocard.jpg');
+                formData.append('caption', headline);
+                formData.append('access_token', PAGE_ACCESS_TOKEN);
+
+                const photoResponse = await fetch(`https://graph.facebook.com/v19.0/${encodeURIComponent(PAGE_ID)}/photos`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const photoResult = await photoResponse.json();
+                if (!photoResponse.ok || !photoResult.id) {
+                    throw new Error(photoResult.error?.message || 'ফটোকার্ড আপলোড ব্যর্থ হয়েছে।');
+                }
+
+                const publishedPostId = photoResult.post_id || photoResult.id;
+
+                // ৩. ১ম কমেন্ট অন থাকলে এবং কনটেন্ট থাকলে কমেন্ট পোস্ট করা
+                const commentMessage = buildFirstCommentMessage();
+                if (fbFirstCommentToggle.checked && commentMessage) {
+                    fbPostStatus.textContent = 'পোস্ট সম্পন্ন! এখন ১ম কমেন্ট যুক্ত হচ্ছে...';
+                    const commentParams = new URLSearchParams();
+                    commentParams.append('message', commentMessage);
+                    commentParams.append('access_token', PAGE_ACCESS_TOKEN);
+
+                    const commentRes = await fetch(`https://graph.facebook.com/v19.0/${encodeURIComponent(publishedPostId)}/comments`, {
+                        method: 'POST',
+                        body: commentParams
+                    });
+
+                    const commentData = await commentRes.json();
+                    if (!commentRes.ok || !commentData.id) {
+                        throw new Error(`ছবি পোস্ট হয়েছে, তবে ১ম কমেন্টে সমস্যা হয়েছে: ${commentData.error?.message || 'Unknown error'}`);
+                    }
+
+                    fbPostStatus.className = 'api-status success';
+                    fbPostStatus.textContent = '✓ সফলভাবে ফটোকার্ড পোস্ট হয়েছে এবং ১ম কমেন্ট যুক্ত হয়েছে!';
+                } else {
+                    fbPostStatus.className = 'api-status success';
+                    fbPostStatus.textContent = '✓ সফলভাবে ফেসবুক পেজে ফটোকার্ড পোস্ট হয়েছে (১ম কমেন্ট বন্ধ/খালি ছিল)।';
+                }
+            } catch (err) {
+                console.error(err);
+                fbPostStatus.className = 'api-status error';
+                fbPostStatus.textContent = `✕ ত্রুটি: ${err.message}`;
+            } finally {
+                fbPostBtn.textContent = "ফেসবুক পেজে অটো পোস্ট 🚀";
+                fbPostBtn.disabled = false;
+            }
         });
     </script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const todayButton = document.getElementById('today-date-btn');
-  const datePicker = document.getElementById('date-picker');
-  if (!todayButton || !datePicker) return;
-  todayButton.addEventListener('click', function () {
-    if (typeof setAutoDate === 'function') {
-      setAutoDate();
-      datePicker.dispatchEvent(new Event('change', { bubbles: true }));
-    } else {
-      const now = new Date();
-      const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
-        .toISOString().slice(0, 10);
-      datePicker.value = localDate;
-      datePicker.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-  });
-});
-</script>
-
 </body>
 </html>
